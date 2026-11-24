@@ -1,0 +1,9 @@
+﻿node_modules/
+.expo/
+dist/
+web-build/
+*.sqlite
+*.db
+backend/storage/videos/*
+!backend/storage/videos/.gitkeep
+.env
