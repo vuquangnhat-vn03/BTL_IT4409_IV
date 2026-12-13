@@ -7,3 +7,8 @@ web-build/
 backend/storage/videos/*
 !backend/storage/videos/.gitkeep
 .env
+
+node_modules/
+*.sqlite
+*.mp4
+.expo/
