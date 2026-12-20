@@ -3,12 +3,11 @@
 dist/
 web-build/
 *.sqlite
+*.sqlite-shm
+*.sqlite-wal
 *.db
+*.mp4
 backend/storage/videos/*
 !backend/storage/videos/.gitkeep
+backend/storage/chunks/
 .env
-
-node_modules/
-*.sqlite
-*.mp4
-.expo/
