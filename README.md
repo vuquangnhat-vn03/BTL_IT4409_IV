@@ -11,10 +11,10 @@
 ## 2. Phân công nhóm & Nhánh Git (4 Thành viên)
 | Thành viên | Nhánh Git | Vai trò & Phạm vi phụ trách |
 | :--- | :--- | :--- |
-| **TV1 (Giáp)** | `be/auth-rooms` | Nâng cấp CSDL SQLite3, Middleware JWT/Role (`1009`), 12 API Nhóm A & B (Auth, OTP, Rooms, Kick), Tổng hợp báo cáo. |
-| **TV2 (Cường)** | `be/sync-upload` | 12 API Nhóm C, D, E (`sync_device`, `sync_room`, `start/stop`, Chunked Upload 5MB + SHA-256, quản lý Videos), cấu hình Laptop Server. |
-| **TV3 (Nhật)** | `fe/core-controller` | Khởi tạo Expo React Native, API Client (nhập IP LAN động, interceptor `9998`), UI Auth/OTP, Dashboard Controller (tạo phòng, lưới thiết bị, REC, Kick), Thư viện Video & Cài đặt. |
-| **TV4 (Đức)** | `fe/remote-cam` | Màn Join Room (`grant_control`), tích hợp `expo-camera` quay `.mp4`, Polling 1.5s nhận lệnh Start/Stop, Auto-Upload Engine & Thư viện Remote. |
+| **TV1 (Đức)** | `be/auth-rooms-duc` | Nâng cấp CSDL SQLite3, Middleware JWT/Role (`1009`), 12 API Nhóm A & B (Auth, OTP, Rooms, Kick), Tổng hợp báo cáo. |
+| **TV2 (Cường)** | `be/sync-upload-cuong` | 12 API Nhóm C, D, E (`sync_device`, `sync_room`, `start/stop`, Chunked Upload 5MB + SHA-256, quản lý Videos), cấu hình Laptop Server. |
+| **TV3 (Nhật)** | `fe/core-controller-nhat` | Khởi tạo Expo React Native, API Client (nhập IP LAN động, interceptor `9998`), UI Auth/OTP, Dashboard Controller (tạo phòng, lưới thiết bị, REC, Kick), Thư viện Video & Cài đặt. |
+| **TV4 (Giáp)** | `fe/remote-cam-giap` | Màn Join Room (`grant_control`), tích hợp `expo-camera` quay `.mp4`, Polling 1.5s nhận lệnh Start/Stop, Auto-Upload Engine & Thư viện Remote. |
 
 ## 3. Tài khoản mặc định & Cấu trúc mã nguồn
 - **Tài khoản Controller duy nhất (cấp sẵn):** `admin@hust.edu.vn` / `123456`
@@ -24,7 +24,15 @@
 multi-cam-recorder/
 ├── backend/                        # Node.js + Express + SQLite3 (Chạy trên Laptop Server)
 │   ├── src/
-│   │   ├── db.js                   # Cấu hình kết nối SQLite3
+│   │   ├── db.js                   # Kết nối SQLite3, khởi tạo bảng & seed Controller
+│   │   ├── middlewares/
+│   │   │   └── auth.js             # Xác thực JWT (9998) & phân quyền Role (1009)
+│   │   ├── routes/
+│   │   │   ├── auth.js             # 6 API Xác thực & OTP
+│   │   │   ├── rooms.js            # 6 API Quản lý phòng & Ghép nối mã mời
+│   │   │   ├── roomSync.js         # 3 API Đồng bộ phòng & Start/Stop quay
+│   │   │   ├── devices.js          # API Đồng bộ pin & trạng thái thiết bị
+│   │   │   └── videos.js           # 8 API Chunked Upload 5MB (SHA-256) & Thư viện Video
 │   │   └── server.js               # Entry point (0.0.0.0:3000), CORS & REST API
 │   └── storage/videos/             # Thư mục lưu trữ file .mp4 upload lên
 └── frontend/                       # React Native (Expo Web Controller + Mobile Remote)
@@ -32,8 +40,28 @@ multi-cam-recorder/
     └── src/
         ├── api/
         │   └── client.ts           # Axios + IP LAN động + Auto Refresh Token (9998)
+        ├── services/
+        │   ├── syncService.ts      # Polling 1.5s đồng bộ thiết bị & lệnh quay
+        │   └── uploadService.ts    # Auto-Upload Chunk 5MB + SHA-256 + Retry
         └── screens/
-            ├── auth/AuthScreen.tsx               # Đăng nhập, Đăng ký Remote & OTP 6 số
+            ├── auth/AuthScreen.tsx                 # Đăng nhập, Đăng ký Remote & OTP 6 số
             ├── controller/ControllerRoomScreen.tsx # Tạo phòng, mã 6 ký tự, lưới máy, REC, Kick
-            ├── library/LibraryScreen.tsx         # Thư viện video (xem, tải, xóa theo role)
-            └── settings/SettingsScreen.tsx       # Cấu hình IP LAN & Đăng xuất
+            ├── remote/RemoteRoomScreen.tsx         # Join phòng, expo-camera quay .mp4 & Auto-Upload
+            ├── library/LibraryScreen.tsx           # Thư viện video (xem, tải, xóa theo role)
+            └── settings/SettingsScreen.tsx         # Cấu hình IP LAN & Đăng xuất
+```
+
+## 4. Hướng dẫn chạy Local
+### Backend (Laptop Server)
+```bash
+cd backend
+npm install
+node src/server.js
+```
+
+### Frontend (Expo Web / Mobile App)
+```bash
+cd frontend
+npm install
+npx expo start
+```
