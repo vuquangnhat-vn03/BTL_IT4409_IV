@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Multi-Cam Recorder",
+    "slug": "multi-cam-recorder",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Ứng dụng cần quyền Camera để quay video đồng bộ theo lệnh từ máy Controller.",
+        "NSMicrophoneUsageDescription": "Ứng dụng cần quyền Microphone để thu âm thanh kèm video .mp4."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0D10",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Cho phép Multi-Cam Recorder truy cập Camera để quay video.",
+          "microphonePermission": "Cho phép Multi-Cam Recorder truy cập Micro để ghi âm video.",
+          "recordAudioAndroid": true
+        }
+      ],
+      "expo-video",
+      "expo-secure-store"
+    ]
+  }
+}
