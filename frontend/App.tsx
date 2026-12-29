@@ -9,6 +9,7 @@ import {
 } from './src/api/client';
 import AuthScreen from './src/screens/auth/AuthScreen';
 import ControllerRoomScreen from './src/screens/controller/ControllerRoomScreen';
+import RemoteRoomScreen from './src/screens/remote/RemoteRoomScreen';
 import LibraryScreen from './src/screens/library/LibraryScreen';
 import SettingsScreen from './src/screens/settings/SettingsScreen';
 
@@ -72,11 +73,7 @@ function MainAppContent() {
           (isController ? (
             <ControllerRoomScreen />
           ) : (
-            <View style={styles.bootBox}>
-              <Text style={{ color: '#F9FAFB', fontSize: 15, fontWeight: '700' }}>
-                Chế độ Remote Camera (TV4 - Giáp • nhánh fe/remote-cam-giap)
-              </Text>
-            </View>
+            <RemoteRoomScreen session={session} />
           ))}
 
         {activeTab === 'library' && <LibraryScreen session={session} />}
