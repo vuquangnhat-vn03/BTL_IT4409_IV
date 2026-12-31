@@ -26,6 +26,11 @@ const chunksDir = path.join(__dirname, '..', 'storage', 'chunks');
 fs.mkdirSync(videosDir, { recursive: true });
 fs.mkdirSync(chunksDir, { recursive: true });
 
+// Có ?download=1 thì báo trình duyệt tải file về thay vì mở xem
+app.use('/storage', (req, res, next) => {
+  if (req.query.download) res.attachment();
+  next();
+});
 app.use('/storage', express.static(path.join(__dirname, '..', 'storage')));
 
 // Helper chuẩn hóa Response theo bảng mã lỗi đề bài (trang 23–24)

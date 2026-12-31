@@ -457,7 +457,7 @@ router.get('/:video_id/download', authenticateToken, requireController, async (r
       video_id: vid.video_id,
       file_name: vid.file_name,
       file_size: vid.file_size || 0,
-      download_url: `/storage/videos/${stored}`,
+      download_url: `/storage/videos/${stored}?download=1`,
     });
   } catch (err) {
     return res.sendError('9999', err.message || 'Exception error');
