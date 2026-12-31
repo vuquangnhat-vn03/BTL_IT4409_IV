@@ -2,7 +2,7 @@ const jwt = require('jsonwebtoken');
 const crypto = require('crypto');
 const { dbRun } = require('../db');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'multicam_it4409_secret_key_2026';
+const JWT_SECRET = process.env.JWT_SECRET || 'multicam_it4409_secret_key_2026'; 
 const ACCESS_TOKEN_TTL_SEC = 3600; // 1 giờ theo đặc tả trang 31
 const REFRESH_TOKEN_TTL_MS = 30 * 24 * 3600 * 1000; // 30 ngày
 

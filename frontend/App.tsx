@@ -10,7 +10,7 @@ import {
 import AuthScreen from './src/screens/auth/AuthScreen';
 import ControllerRoomScreen from './src/screens/controller/ControllerRoomScreen';
 import LibraryScreen from './src/screens/library/LibraryScreen';
-import SettingsScreen from './src/screens/settings/SettingsScreen';
+import SettingsScreen from './src/screens/settings/SettingsScreen'; 
 
 type MainTab = 'room' | 'library' | 'settings';
 
